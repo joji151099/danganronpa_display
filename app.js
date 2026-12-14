@@ -58,7 +58,7 @@ function elHTML(e,i=-1){
   return`<div class="el ${S.edit?'ed':''} ${sel?'sel':''} ${i>=0?'fi':''}" data-id="${e.id}" style="left:${e.x}%;top:${e.y}%;width:${e.w}%;z-index:${e.z||1};opacity:${e.opacity??1};transform:rotate(${e.rotate||0}deg)${e.fx||e.fy?` scale(${e.fx?-1:1},${e.fy?-1:1})`:''};${e.type==='shape'&&!e.fx&&!e.fy?'transform-origin:0 50%;':''}${fx(e)}${i>=0?`animation-delay:${i*90}ms`:''}">${inner}${sel?'<i class="rh"></i>':''}</div>`;
 }
 const isMob=()=>matchMedia('(max-width:767px)').matches;
-const stageD=els=>`<div class="stage ${S.edit?'ed':''} ${S.items?'chr':''}">${els.map((e,i)=>elHTML(e,S.edit?-1:i)).join('')}</div>`;
+const stageD=els=>{const g=`<div class="stage ${S.edit?'ed':''} ${S.items?'chr':''}">${els.map((e,i)=>elHTML(e,S.edit?-1:i)).join('')}</div>`;return S.items?`<div class="sframe">${g}</div>`:g};
 function stage(els,home){
   if(S.edit||!isMob())return stageD(els);
   const im=els.filter(e=>e.type==='image'),vis=els.filter(e=>e.type==='image'||(e.type==='shape'&&e.h>=2)),tx=els.filter(e=>e.type==='text').sort((a,b)=>a.y-b.y||a.x-b.x);
