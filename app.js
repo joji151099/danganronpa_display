@@ -5,9 +5,21 @@ const FONTS=['Dela Gothic One','Anton','Zen Kaku Gothic New','DotGothic16','Aria
 const S={site:null,token:localStorage.getItem('fgo-token')||'',edit:false,sel:null,els:null,item:null,persist:true};
 const admin=()=>{const e=+S.token.split('.')[0];return !!S.token&&e>Date.now()};
 const T=o=>({id:uid(),type:'text',x:0,y:0,w:40,size:2,color:'#ff2d75',color2:'#ffffff',grad:false,font:'Arial',rotate:0,align:'left',opacity:1,z:2,text:'',...o});
-const tpl=(title,n,cn)=>[T({x:10,y:1,w:80,size:6.5,align:'center',text:title}),T({x:43,y:44,w:45,size:4.4,rotate:-10,text:n}),T({x:56,y:56,w:35,size:3,rotate:-10,text:'CN : '+cn}),
-{id:uid(),type:'shape',x:41,y:60,w:56,h:.35,color:'#ff2d75',color2:'#ffffff',grad:true,rotate:-10,opacity:1,z:1},T({x:44,y:70,w:34,size:1.7,align:'justify',text:'Deskripsi bisa diedit oleh admin dengan alignment justified rata kiri-kanan.'}),
-T({x:30,y:96,w:40,size:.9,color:'#aaaaaa',align:'center',text:'©Danganronpa 2026'})];
+const SH=o=>({id:uid(),type:'shape',x:0,y:0,w:100,h:10,r:0,color:'#ffffff',color2:'#ffffff',grad:false,rotate:0,opacity:1,z:1,...o});
+const tpl=(title,n,cn)=>[
+SH({h:80,grad:true,gt:'radial',color:'#ff9cc8',color3:'#ff2d75',g3:true,color2:'#d7193f'}),
+SH({x:40,y:2,w:60,h:60,r:50,nf:true,bw:.6,bc:'#ffffff',opacity:.8}),
+SH({x:45,y:8.5,w:50,h:50,r:50,nf:true,bw:1.6,bc:'#ffffff',opacity:.45}),
+SH({x:50,y:15,w:40,h:40,r:50,color:'#ffffff',bw:.5,bc:'#ffffff',opacity:.22}),
+SH({x:-5,y:53,w:112,h:2.6,color:'#ffd400',rotate:-10,z:2}),
+SH({x:-5,y:57,w:112,h:8,color:'#101010',rotate:-10,z:2}),
+SH({x:-5,y:67,w:112,h:7,color:'#f5f5f5',rotate:-10,z:2}),
+SH({x:-5,y:76.8,w:112,h:1.3,color:'#101010',rotate:-10,z:2}),
+T({x:3,y:3,w:46,size:4.4,font:'Anton',up:true,ls:.03,color:'#f5f5f5',sw:.25,sc:'#101010',sh:true,shX:.4,shY:.4,shB:0,shA:1,shS:1,shC:'#101010',z:5,text:title}),
+T({x:30,y:45,w:50,size:5.2,align:'center',rotate:-10,font:'Playfair Display',bold:true,ital:true,color:'#f5f5f5',z:5,text:n}),
+T({x:44,y:53.5,w:45,size:3.1,align:'center',rotate:-10,font:'Playfair Display',bold:true,ital:true,color:'#101010',z:5,text:'CN : '+cn}),
+T({x:54,y:66,w:42,size:1.5,align:'justify',color:'#101010',z:5,text:'Deskripsi bisa diedit oleh admin dengan alignment justified rata kiri-kanan.'}),
+T({x:30,y:94,w:40,size:.9,color:'#f5f5f5',align:'center',z:5,text:'©Danganronpa 2026'})];
 const OLD={['#1d'+'a1f2']:'#ff2d75',['#00'+'50c8']:'#d7193f'};
 const mig=l=>(l||[]).forEach(e=>['color','color2','color3','shC','sc'].forEach(k=>{if(OLD[e[k]])e[k]=OLD[e[k]]}));
 function norm(s){mig(s.home?.elements);s.projects.forEach(p=>['characters','crew'].forEach(k=>(p[k]||[]).forEach(i=>mig(i.elements))));s.projects.forEach(p=>{p.gallery??=[];['characters','crew'].forEach(k=>(p[k]??=[]).forEach(i=>{if(!i.elements){i.elements=tpl(p.title,i.n||'Nama',i.cn||'-');delete i.n;delete i.cn}}))});return s}
@@ -42,11 +54,11 @@ function elHTML(e,i=-1){
   const sel=S.edit&&S.sel===e.id;let inner;
   if(e.type==='text')inner=`<div style="${tcss(e,e.size+'cqw')}">${esc(e.text)}</div>`;
   else if(e.type==='image')inner=`<img src="${esc(e.src)}" draggable="false" class="block w-full select-none pointer-events-none" style="border-radius:${e.r||0}cqw">`;
-  else inner=`<div style="height:${e.h}cqw;border-radius:${e.r||0}cqw;background:${e.grad?G(e):e.color}"></div>`;
+  else inner=`<div style="height:${e.h}cqw;border-radius:${e.r||0}cqw;background:${e.nf?'transparent':e.grad?G(e):e.color};${e.bw?`border:${e.bw}cqw solid ${e.bc||'#ffffff'};box-sizing:border-box;`:''}"></div>`;
   return`<div class="el ${S.edit?'ed':''} ${sel?'sel':''} ${i>=0?'fi':''}" data-id="${e.id}" style="left:${e.x}%;top:${e.y}%;width:${e.w}%;z-index:${e.z||1};opacity:${e.opacity??1};transform:rotate(${e.rotate||0}deg)${e.fx||e.fy?` scale(${e.fx?-1:1},${e.fy?-1:1})`:''};${e.type==='shape'&&!e.fx&&!e.fy?'transform-origin:0 50%;':''}${fx(e)}${i>=0?`animation-delay:${i*90}ms`:''}">${inner}${sel?'<i class="rh"></i>':''}</div>`;
 }
 const isMob=()=>matchMedia('(max-width:767px)').matches;
-const stageD=els=>`<div class="stage ${S.edit?'ed':''}">${els.map((e,i)=>elHTML(e,S.edit?-1:i)).join('')}</div>`;
+const stageD=els=>`<div class="stage ${S.edit?'ed':''} ${S.items?'chr':''}">${els.map((e,i)=>elHTML(e,S.edit?-1:i)).join('')}</div>`;
 function stage(els,home){
   if(S.edit||!isMob())return stageD(els);
   const im=els.filter(e=>e.type==='image'),vis=els.filter(e=>e.type==='image'||(e.type==='shape'&&e.h>=2)),tx=els.filter(e=>e.type==='text').sort((a,b)=>a.y-b.y||a.x-b.x);
@@ -57,7 +69,8 @@ function stage(els,home){
     st=`<div class="mst" style="aspect-ratio:${125/(k*(100-ty))}"><div class="stage mi" style="left:${-x0*k}%;top:${-ty/(100-ty)*100}%;width:${k*100}%">${vis.map((e,i)=>elHTML(e,i)).join('')}</div></div>`;
     top=tx.filter(e=>e.size>=5);bot=tx.filter(e=>e.size<5);
   }
-  return`<div class="mcard" style="--mo:${home?96:196}px"><div class="my-auto w-full space-y-4">${top.length?`<div class="space-y-2">${top.map(ft).join('')}</div>`:''}${st}${bot.length?`<div class="space-y-3">${bot.map(ft).join('')}</div>`:''}</div></div>`;
+  const bg=S.items&&els.find(e=>e.type==='shape'&&e.w>=90&&e.h>=70);
+  return`<div class="mcard" style="--mo:${home?96:196}px;${bg?`background:${bg.nf?'transparent':bg.grad?G(bg):bg.color}!important`:''}"><div class="my-auto w-full space-y-4">${top.length?`<div class="space-y-2">${top.map(ft).join('')}</div>`:''}${st}${bot.length?`<div class="space-y-3">${bot.map(ft).join('')}</div>`:''}</div></div>`;
 }
 function side(r){
   const P=S.site.projects,a=(h,t,l,on)=>`<a href="${h}" class="nv l${l} ${on?'on':''}">${t}</a>`;
@@ -113,7 +126,7 @@ function panel(){
   const h=t=>`<div class="pt-2 text-xs font-semibold uppercase tracking-wide text-sky-600">${t}</div>`;
   let x=`<b>${e.type.toUpperCase()}</b>`;
   if(e.type==='text')x+=h('Teks')+`<textarea data-k="text" rows="3" class="w-full">${esc(e.text)}</textarea>${sel('font',FONTS.map(f=>[f,f]))}${sel('align',[['left','Rata kiri'],['center','Tengah'],['right','Rata kanan'],['justify','Justify (rata kiri-kanan)']])}${r('size','Ukuran',.5,12,.1)}${r('lh','Jarak baris',.8,3,.05,1.2)}${r('ls','Jarak huruf',-.1,1,.01,0)}${r('ws','Jarak kata',0,1,.02,0)}<div class="flex gap-3">${ck('bold','Tebal')}${ck('ital','Miring')}${ck('up','KAPITAL')}</div>${r('sw','Outline',0,.6,.02,0)}${e.sw?c('sc','Warna outline'):''}`;
-  if(e.type==='shape')x+=h('Bentuk')+r('h','Tinggi',.05,130,.05)+r('r','Sudut membulat',0,50,.5,0)+'<button class="btn g" data-act="fill">Penuhi halaman</button>';
+  if(e.type==='shape')x+=h('Bentuk')+r('h','Tinggi',.05,130,.05)+r('r','Sudut membulat',0,50,.5,0)+'<button class="btn g" data-act="fill">Penuhi halaman</button>'+ck('nf','Tanpa isi')+r('bw','Garis tepi',0,6,.1,0)+c('bc','Warna garis tepi');
   if(e.type==='image')x+=h('Gambar')+'<button class="btn g" data-act="swapImg">Ganti gambar</button>'+r('r','Sudut membulat',0,50,.5,0);
   if(e.type!=='image'){x+=h('Warna & Gradasi')+(e.grad?cn('color','Warna 1','n1'):c('color','Warna'))+ck('grad','Gunakan gradasi');
     if(e.grad)x+=cn('color2','Warna 2','n2','#ff2d75')+ck('g3','Tambah warna ke-3')+(e.g3?cn('color3','Warna 3','n3'):'')+sel('gt',[['linear','Gradasi linear'],['radial','Gradasi radial (lingkaran)']])+(e.gt==='radial'?'':r('ang','Sudut gradasi',0,360,1,90))+r('a1','Opacity warna 1',0,1,.05,1)+r('a2','Opacity warna 2',0,1,.05,1)+(e.g3?r('a3','Opacity warna 3',0,1,.05,1):'')+'<button class="btn g" data-act="fade">Preset fade putih → transparan</button>'+`<div class="flex gap-2 pt-1">${PRE.map((q,i)=>`<button data-act="preset" data-i="${i}" title="Preset ${i+1}" class="w-7 h-7 rounded-full border border-white shadow" style="background:linear-gradient(135deg,${q[0]},${q[1]})"></button>`).join('')}</div>`}
