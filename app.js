@@ -7,7 +7,7 @@ const admin=()=>{const e=+S.token.split('.')[0];return !!S.token&&e>Date.now()};
 const T=o=>({id:uid(),type:'text',x:0,y:0,w:40,size:2,color:'#ff2d75',color2:'#ffffff',grad:false,font:'Arial',rotate:0,align:'left',opacity:1,z:2,text:'',...o});
 const tpl=(title,n,cn)=>[T({x:10,y:1,w:80,size:6.5,align:'center',text:title}),T({x:43,y:44,w:45,size:4.4,rotate:-10,text:n}),T({x:56,y:56,w:35,size:3,rotate:-10,text:'CN : '+cn}),
 {id:uid(),type:'shape',x:41,y:60,w:56,h:.35,color:'#ff2d75',color2:'#ffffff',grad:true,rotate:-10,opacity:1,z:1},T({x:44,y:70,w:34,size:1.7,align:'justify',text:'Deskripsi bisa diedit oleh admin dengan alignment justified rata kiri-kanan.'}),
-T({x:30,y:96,w:40,size:.9,color:'#aaaaaa',align:'center',text:'©Fate/Grand Order Borneo 2026'})];
+T({x:30,y:96,w:40,size:.9,color:'#aaaaaa',align:'center',text:'©Danganronpa 2026'})];
 const OLD={['#1d'+'a1f2']:'#ff2d75',['#00'+'50c8']:'#d7193f'};
 const mig=l=>(l||[]).forEach(e=>['color','color2','color3','shC','sc'].forEach(k=>{if(OLD[e[k]])e[k]=OLD[e[k]]}));
 function norm(s){mig(s.home?.elements);s.projects.forEach(p=>['characters','crew'].forEach(k=>(p[k]||[]).forEach(i=>mig(i.elements))));s.projects.forEach(p=>{p.gallery??=[];['characters','crew'].forEach(k=>(p[k]??=[]).forEach(i=>{if(!i.elements){i.elements=tpl(p.title,i.n||'Nama',i.cn||'-');delete i.n;delete i.cn}}))});return s}

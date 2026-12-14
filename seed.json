@@ -1,6 +1,6 @@
-{"name":"Fate/Grand Order Kalimantan Selatan","logo":"","splash":{"logo":"","text":"Fate/Grand Order Kalimantan Selatan"},
+{"name":"Danganronpa","logo":"","splash":{"logo":"","text":"Danganronpa"},
 "home":{"elements":[
-{"id":"h1","type":"text","x":8,"y":14,"w":84,"text":"Fate/Grand Order\nKalimantan Selatan","size":6.5,"color":"#ff2d75","color2":"#d7193f","grad":true,"font":"Poppins","rotate":0,"align":"center","opacity":1,"z":2},
+{"id":"h1","type":"text","x":8,"y":14,"w":84,"text":"Danganronpa","size":6.5,"color":"#ff2d75","color2":"#d7193f","grad":true,"font":"Poppins","rotate":0,"align":"center","opacity":1,"z":2},
 {"id":"h2","type":"text","x":20,"y":48,"w":60,"text":"Selamat datang di galeri cosplay komunitas FGO Kalimantan Selatan. Admin bisa mengubah teks, foto, warna, dan posisi apa pun lewat tombol Edit Halaman.","size":1.9,"color":"#ff2d75","color2":"#ffffff","grad":false,"font":"Arial","rotate":0,"align":"center","opacity":1,"z":2}]},
 "projects":[{"id":"p1","title":"Shinsengumi Project","cover":"","gallery":[],
 "characters":[{"id":"c1","icon":"","n":"Okita Souji","cn":"Nadia N"},{"id":"c2","icon":"","n":"Nama Servant","cn":"Nama Cosplayer"}],
